@@ -1,0 +1,842 @@
+/* ==========================================================================
+ * 过早客 · Antigravity Dark IDE 统一暗黑复刻版 V2.2（全站零白块覆盖）
+ * 粘贴到 https://www.guozaoke.com/setting -> 自定义 CSS -> 全选替换保存
+ * ========================================================================== */
+
+html:not(#_):not(#_) {
+  --ag-mono: "JetBrains Mono", "Cascadia Code", "Fira Code", Consolas, ui-monospace, "SFMono-Regular", Menlo, "PingFang SC", "Microsoft YaHei", monospace;
+  --ag-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --ag-bg: #16171a;
+  --ag-panel: #1b1c20;
+  --ag-editor: #1d1e22;
+  --ag-elev: #24262b;
+  --ag-hover: #282b31;
+  --ag-border: #2a2c32;
+  --ag-border-strong: #363942;
+  --ag-text: #c9d1d9;
+  --ag-bright: #e2e8f0;
+  --ag-muted: #7d8590;
+  --ag-blue: #58a6ff;
+  --ag-blue-btn: #264f78;
+  --ag-blue-btn-hover: #2f6192;
+  --ag-teal: #58b8a4;
+  --ag-green: #73a668;
+  --ag-yellow: #d7cc96;
+  --ag-gutter: #191a1e;
+
+  --gzk-bg: #16171a;
+  --gzk-surface: #1d1e22;
+  --gzk-raised: #24262b;
+  --gzk-input: #16171a;
+  --gzk-border: #2a2c32;
+  --gzk-text: #c9d1d9;
+  --gzk-muted: #7d8590;
+  --gzk-link: #58a6ff;
+  --gzk-ui-surface: #1d1e22;
+  --gzk-ui-soft: #24262b;
+  --gzk-ui-hover: #282b31;
+  --gzk-ui-head: linear-gradient(135deg, #1b1c20 0%, #202227 100%);
+  --gzk-ui-panel: #1b1c20;
+  --gzk-ui-border: #2a2c32;
+  --gzk-ui-border-strong: #363942;
+  --gzk-ui-text: #e2e8f0;
+  --gzk-ui-text-2: #c9d1d9;
+  --gzk-ui-muted: #7d8590;
+  --gzk-ui-brand: #58a6ff;
+  --gzk-ui-brand-hover: #79b8ff;
+  --gzk-ui-brand-soft: rgba(88, 166, 255, .14);
+  --gzk-ui-brand-ring: rgba(88, 166, 255, .24);
+  --gzk-ui-ok: #58b8a4;
+  --gzk-ui-ok-bg: rgba(88, 184, 164, .14);
+  --gzk-ui-danger: #f87171;
+  --gzk-ui-danger-bg: rgba(248, 113, 113, .08);
+  --gzk-ui-danger-bd: rgba(248, 113, 113, .28);
+  --gzk-action: #264f78;
+  --gzk-action-ink: #e6edf3;
+  color-scheme: dark;
+}
+
+/* 1. 全局画布、左侧 IDE 活动栏 & 底部状态栏 */
+html:not(#_):not(#_),
+html:not(#_):not(#_) body {
+  background: var(--ag-bg) !important;
+  color: var(--ag-text) !important;
+  font-family: var(--ag-mono) !important;
+  -webkit-font-smoothing: antialiased;
+}
+html:not(#_):not(#_) body { padding-bottom: 32px !important; }
+html:not(#_):not(#_) body * { text-shadow: none !important; }
+html:not(#_):not(#_) body a { color: var(--ag-blue); }
+html:not(#_):not(#_) body hr { border-color: var(--ag-border) !important; }
+
+@media (min-width: 992px) {
+  html:not(#_):not(#_) body { padding-left: 44px !important; }
+  html:not(#_):not(#_) body::before {
+    content: "";
+    position: fixed;
+    left: 0; top: 0; bottom: 24px; width: 44px;
+    z-index: 1040;
+    background-color: #151619;
+    border-right: 1px solid var(--ag-border);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='260' viewBox='0 0 44 260' fill='none'%3E%3Crect x='0' y='58' width='2' height='24' rx='1' fill='%2358a6ff'/%3E%3Cg stroke='%239da5b4' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 62h6l4 4v12a1.5 1.5 0 0 1-1.5 1.5H17A1.5 1.5 0 0 1 15.5 78V63.5A1.5 1.5 0 0 1 17 62Z'/%3E%3Cpath d='M23 62v4h4'/%3E%3C/g%3E%3Cg stroke='%235c6370' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='21' cy='115' r='5.5'/%3E%3Cpath d='m25.2 119.2 3.3 3.3'/%3E%3Ccircle cx='17.5' cy='158' r='2.3'/%3E%3Ccircle cx='26.5' cy='170' r='2.3'/%3E%3Cpath d='M17.5 160.5v5.5a4 4 0 0 0 4 4H24'/%3E%3Cpath d='M22 206l1.8 4.4 4.4 1.8-4.4 1.8L22 218.4l-1.8-4.4-4.4-1.8 4.4-1.8Z' stroke='%238b7bff'/%3E%3C/g%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: top center;
+    pointer-events: none;
+  }
+  html:not(#_):not(#_) body .top-navbar.navbar {
+    left: 44px !important;
+    width: calc(100% - 44px) !important;
+  }
+}
+
+html:not(#_):not(#_) body::after {
+  content: "⎇ main   ✓ 0 errors  0 warnings                              Markdown · UTF-8 · Spaces: 2 · Antigravity IDE";
+  position: fixed;
+  left: 0; right: 0; bottom: 0; height: 24px; line-height: 24px;
+  padding: 0 14px; z-index: 1050;
+  background: #151619; border-top: 1px solid var(--ag-border);
+  color: #6e7681; font-family: var(--ag-mono); font-size: 11px;
+  white-space: pre; overflow: hidden; text-overflow: ellipsis; pointer-events: none;
+}
+
+/* 2. 顶栏与下拉菜单 */
+html:not(#_):not(#_) body .top-navbar.navbar {
+  background: var(--ag-panel) !important;
+  background-image: none !important;
+  border-bottom: 1px solid var(--ag-border) !important;
+  box-shadow: none !important;
+}
+html:not(#_):not(#_) body .top-navbar .navbar-brand img {
+  filter: grayscale(70%) brightness(1.18) !important;
+  opacity: .84;
+}
+html:not(#_):not(#_) body .top-navbar .navbar-left > li > a {
+  color: var(--ag-muted) !important;
+  font-family: var(--ag-mono) !important;
+  font-size: 13px !important;
+  background: transparent !important;
+}
+html:not(#_):not(#_) body .top-navbar .navbar-left > li > a:hover,
+html:not(#_):not(#_) body .top-navbar .navbar-left > li.active > a {
+  color: var(--ag-bright) !important;
+  background: var(--ag-hover) !important;
+  box-shadow: inset 0 -2px 0 var(--ag-blue) !important;
+}
+html:not(#_):not(#_) body .top-navbar .gzk-header-search input[type="search"] {
+  background: var(--ag-bg) !important;
+  border: 1px solid var(--ag-border-strong) !important;
+  color: var(--ag-text) !important;
+  border-radius: 6px !important;
+  font-family: var(--ag-mono) !important;
+  font-size: 12.5px !important;
+  box-shadow: none !important;
+}
+html:not(#_):not(#_) body .dropdown-menu,
+html:not(#_):not(#_) body .gzk-avatar-menu-panel,
+html:not(#_):not(#_) body .gzk-theme-menu {
+  background: var(--ag-panel) !important;
+  border: 1px solid var(--ag-border-strong) !important;
+  color: var(--ag-text) !important;
+}
+html:not(#_):not(#_) body .dropdown-menu > li > a,
+html:not(#_):not(#_) body .gzk-avatar-menu-panel > a {
+  color: var(--ag-text) !important;
+}
+html:not(#_):not(#_) body .dropdown-menu > li > a:hover,
+html:not(#_):not(#_) body .gzk-avatar-menu-panel > a:hover {
+  background: var(--ag-hover) !important;
+  color: var(--ag-bright) !important;
+}
+
+/* 3. 所有容器、卡片、侧栏统一炭黑（消除 .ui-header .title 亮白下划线） */
+html:not(#_):not(#_) body .container-box,
+html:not(#_):not(#_) body .sidebox.container-box,
+html:not(#_):not(#_) body .usercard.container-box,
+html:not(#_):not(#_) body .topics.container-box,
+html:not(#_):not(#_) body .topic-detail.container-box,
+html:not(#_):not(#_) body .topic-create.container-box,
+html:not(#_):not(#_) body .topic-reply.container-box,
+html:not(#_):not(#_) body .replies.container-box,
+html:not(#_):not(#_) body .replies-lists.container-box,
+html:not(#_):not(#_) body .topic-lists.container-box,
+html:not(#_):not(#_) body .reply-create.container-box,
+html:not(#_):not(#_) body .nodes-cloud.container-box,
+html:not(#_):not(#_) body .gzk-addons-editor {
+  background: var(--ag-editor) !important;
+  background-image: none !important;
+  border: 1px solid var(--ag-border) !important;
+  border-radius: 6px !important;
+  box-shadow: none !important;
+  color: var(--ag-text) !important;
+}
+html:not(#_):not(#_) body .gzk-home-toolbar-row {
+  background: transparent !important;
+  border: 0 !important;
+}
+html:not(#_):not(#_) body .container-box > .ui-header,
+html:not(#_):not(#_) body .sidebox > .ui-header,
+html:not(#_):not(#_) body .usercard > .ui-header,
+html:not(#_):not(#_) body .topic-detail > .ui-header,
+html:not(#_):not(#_) body .user-page .profile > .ui-header {
+  background: var(--ag-panel) !important;
+  background-image: none !important;
+  border-bottom: 1px solid var(--ag-border) !important;
+  color: var(--ag-muted) !important;
+}
+html:not(#_):not(#_) body .container-box .ui-header .title {
+  border-bottom-color: var(--ag-border) !important;
+  color: var(--ag-muted) !important;
+}
+html:not(#_):not(#_) body .usercard > .ui-header::before,
+html:not(#_):not(#_) body .profile > .ui-header::before {
+  display: none !important;
+}
+
+/* 4. 右侧头像卡、Lv 徽标、私信/早点底舱、Pro 展示位、最热节点 & 节点导航 */
+html:not(#_):not(#_) body .usercard .gzk-card-display,
+html:not(#_):not(#_) body .usercard .gzk-card-display a,
+html:not(#_):not(#_) body .usercard .status strong,
+html:not(#_):not(#_) body .usercard .status strong a,
+html:not(#_):not(#_) body .sidebox a {
+  color: var(--ag-text) !important;
+}
+html:not(#_):not(#_) body .usercard .ui-content,
+html:not(#_):not(#_) body .usercard .status,
+html:not(#_):not(#_) body .sidebox .ui-content,
+html:not(#_):not(#_) body .sidebox .cell {
+  background: var(--ag-editor) !important;
+  color: var(--ag-muted) !important;
+  border-color: var(--ag-border) !important;
+}
+html:not(#_):not(#_) body .gzk-credit-level {
+  background: var(--ag-elev) !important;
+  border: 1px solid var(--ag-border-strong) !important;
+  color: #9da5b4 !important;
+}
+html:not(#_):not(#_) body .gzk-dm-dual-card {
+  background: var(--ag-panel) !important;
+  border-top: 1px solid var(--ag-border) !important;
+}
+html:not(#_):not(#_) body .gzk-dm-dual-card a,
+html:not(#_):not(#_) body .gzk-dm-card-half,
+html:not(#_):not(#_) body .gzk-points-card {
+  background: transparent !important;
+  color: var(--ag-text) !important;
+  border-color: var(--ag-border) !important;
+}
+html:not(#_):not(#_) body .gzk-dm-dual-card a:hover {
+  background: var(--ag-hover) !important;
+  color: var(--ag-bright) !important;
+}
+html:not(#_):not(#_) body .gzk-dm-dual-card svg {
+  background: var(--ag-elev) !important;
+  border-color: var(--ag-border-strong) !important;
+  color: var(--ag-blue) !important;
+}
+html:not(#_):not(#_) body .gzk-points-card svg { color: var(--ag-yellow) !important; }
+
+html:not(#_):not(#_) body .gzk-pro-unit,
+html:not(#_):not(#_) body .gzk-pro-unit__head,
+html:not(#_):not(#_) body .gzk-pro-unit__copyrow,
+html:not(#_):not(#_) body .gzk-pro-unit__foot {
+  background: var(--ag-panel) !important;
+  border-color: var(--ag-border) !important;
+  color: var(--ag-muted) !important;
+}
+html:not(#_):not(#_) body .gzk-pro-unit__copy { color: #a3acb8 !important; }
+html:not(#_):not(#_) body .gzk-pro-unit__chevron {
+  background: var(--ag-elev) !important;
+  border: 1px solid var(--ag-border-strong) !important;
+  color: var(--ag-text) !important;
+}
+html:not(#_):not(#_) body .gzk-pro-unit__foot a { color: var(--ag-blue) !important; }
+
+/* 侧栏「最热节点」与首页底部「节点导航」 */
+html:not(#_):not(#_) body .hot-nodes a {
+  background: var(--ag-elev) !important;
+  background-image: none !important;
+  border: 1px solid var(--ag-border-strong) !important;
+  color: var(--ag-teal) !important;
+  border-radius: 4px !important;
+  padding: 2px 8px !important;
+  box-shadow: none !important;
+}
+html:not(#_):not(#_) body .hot-nodes a:hover {
+  background: #1d2827 !important;
+  border-color: var(--ag-blue) !important;
+  color: var(--ag-bright) !important;
+}
+html:not(#_):not(#_) body .nodes-cloud > .title {
+  background: var(--ag-panel) !important;
+  border-bottom: 1px solid var(--ag-border) !important;
+  color: var(--ag-bright) !important;
+}
+html:not(#_):not(#_) body .nodes-cloud ul > li {
+  border-bottom-color: var(--ag-border) !important;
+}
+html:not(#_):not(#_) body .nodes-cloud ul > li > label {
+  color: var(--ag-muted) !important;
+}
+html:not(#_):not(#_) body .nodes-cloud ul > li > .nodes > a {
+  background: var(--ag-elev) !important;
+  background-image: none !important;
+  border: 1px solid var(--ag-border-strong) !important;
+  color: var(--ag-text) !important;
+  border-radius: 4px !important;
+  box-shadow: none !important;
+}
+html:not(#_):not(#_) body .nodes-cloud ul > li > .nodes > a:hover {
+  background: #1d2827 !important;
+  border-color: #2a3e3b !important;
+  color: var(--ag-teal) !important;
+}
+html:not(#_):not(#_) body .gzk-node-sheet {
+  background: var(--ag-editor) !important;
+  border: 1px solid var(--ag-border-strong) !important;
+  color: var(--ag-text) !important;
+}
+html:not(#_):not(#_) body .gzk-node-sheet__header,
+html:not(#_):not(#_) body .gzk-node-sheet__footer {
+  background: var(--ag-panel) !important;
+  border-color: var(--ag-border) !important;
+}
+html:not(#_):not(#_) body .gzk-node-sheet__chip,
+html:not(#_):not(#_) body .gzk-node-sheet__mode,
+html:not(#_):not(#_) body .gzk-node-sheet__search-box {
+  background: var(--ag-elev) !important;
+  border-color: var(--ag-border-strong) !important;
+  color: var(--ag-text) !important;
+}
+html:not(#_):not(#_) body .gzk-node-sheet__mode.is-active {
+  background: var(--ag-blue-btn) !important;
+  border-color: #35699e !important;
+  color: #e6edf3 !important;
+}
+
+/* Google 广告栏暗黑平滑反转适配 */
+html:not(#_):not(#_) body .gzk-ad-slot,
+html:not(#_):not(#_) body .gzk-ad-feed,
+html:not(#_):not(#_) body .gzk-ad-topic,
+html:not(#_):not(#_) body .gzk-ad-sidebar,
+html:not(#_):not(#_) body .gzk-ad-body {
+  background: var(--ag-panel) !important;
+  border-color: var(--ag-border) !important;
+}
+html:not(#_):not(#_) body .gzk-ad-label {
+  color: var(--ag-muted) !important;
+}
+html:not(#_):not(#_) body .gzk-ad-body ins.adsbygoogle,
+html:not(#_):not(#_) body .google-auto-placed,
+html:not(#_):not(#_) body ins.adsbygoogle {
+  filter: invert(0.90) hue-rotate(180deg) saturate(0.88) brightness(0.94) !important;
+  border-radius: 8px !important;
+  overflow: hidden !important;
+}
+
+/* 5. 首页 Tab、快捷节点与帖子列表（全暗节点胶囊 + 灰度头像） */
+html:not(#_):not(#_) body .gzk-home-tabs > li > a {
+  color: var(--ag-muted) !important;
+  background: transparent !important;
+}
+html:not(#_):not(#_) body .gzk-home-tabs > li.active > a,
+html:not(#_):not(#_) body .gzk-home-tabs > li > a:hover {
+  color: var(--ag-bright) !important;
+  background: transparent !important;
+  box-shadow: inset 0 -2px 0 var(--ag-blue) !important;
+}
+html:not(#_):not(#_) body .topics .hotlink {
+  background: var(--ag-panel) !important;
+  border-bottom: 1px solid var(--ag-border) !important;
+}
+html:not(#_):not(#_) body .topics .hotlink .gzk-node-links a {
+  background: var(--ag-bg) !important;
+  border: 1px solid var(--ag-border-strong) !important;
+  color: var(--ag-teal) !important;
+  font-size: 12px !important;
+  border-radius: 4px !important;
+}
+html:not(#_):not(#_) body .topics .topic-item {
+  background: var(--ag-editor) !important;
+  border-bottom: 1px solid var(--ag-border) !important;
+  border-left: 2px solid transparent !important;
+}
+html:not(#_):not(#_) body .topics .topic-item:hover {
+  background: var(--ag-hover) !important;
+  border-left-color: var(--ag-blue) !important;
+}
+html:not(#_):not(#_) body .topics .topic-item .avatar,
+html:not(#_):not(#_) body .topic-detail > .ui-header .avatar,
+html:not(#_):not(#_) body .reply-item .avatar,
+html:not(#_):not(#_) body .usercard .avatar {
+  border-radius: 5px !important;
+  filter: grayscale(82%) brightness(.86) contrast(.95);
+  opacity: .84;
+  transition: filter .16s ease, opacity .16s ease;
+}
+html:not(#_):not(#_) body .topics .topic-item:hover .avatar,
+html:not(#_):not(#_) body .topic-detail > .ui-header:hover .avatar,
+html:not(#_):not(#_) body .reply-item:hover .avatar,
+html:not(#_):not(#_) body .usercard:hover .avatar {
+  filter: none;
+  opacity: 1;
+}
+html:not(#_):not(#_) body .topics .topic-item .avatar { width: 28px !important; height: 28px !important; }
+html:not(#_):not(#_) body .topics .topic-item .title a,
+html:not(#_):not(#_) body .topics .topic-item .title a[data-gzk-read="no"],
+html:not(#_):not(#_) body .topics .topic-item .title a[data-gzk-read="no"]:visited {
+  font-family: var(--ag-mono) !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  color: #dce3ec !important;
+}
+html:not(#_):not(#_) body .topics .topic-item .title a:visited:not([data-gzk-read="no"]),
+html:not(#_):not(#_) body .topics .topic-item .title a[data-gzk-read="yes"] {
+  color: #6e7681 !important;
+}
+html:not(#_):not(#_) body .topics .topic-item .meta,
+html:not(#_):not(#_) body .topics .topic-item .meta > .last-touched {
+  color: var(--ag-muted) !important;
+  font-size: 12px !important;
+}
+html:not(#_):not(#_) body .topics .topic-item .meta .node,
+html:not(#_):not(#_) body .topic-detail .meta .node {
+  background: transparent !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
+html:not(#_):not(#_) body .topics .topic-item .meta .node a,
+html:not(#_):not(#_) body .topic-detail .meta .node a {
+  background: #1d2827 !important;
+  color: var(--ag-teal) !important;
+  border: 1px solid #2a3e3b !important;
+  border-radius: 4px !important;
+  padding: 1px 6px !important;
+  font-size: 11.5px !important;
+}
+html:not(#_):not(#_) body .topics .topic-item .meta .gzk-visible-identity a,
+html:not(#_):not(#_) body .topics .topic-item .meta .username a,
+html:not(#_):not(#_) body .topics .topic-item .meta .gzk-last-reply-name a {
+  color: var(--ag-green) !important;
+}
+html:not(#_):not(#_) body .topics .topic-item .count a,
+html:not(#_):not(#_) body .topics .topic-item .count a[data-gzk-read="no"] {
+  background: var(--ag-elev) !important;
+  color: #79b8ff !important;
+  border: 1px solid var(--ag-border-strong) !important;
+  font-size: 11.5px !important;
+}
+html:not(#_):not(#_) body .topics .topic-item .count a:visited:not([data-gzk-read="no"]),
+html:not(#_):not(#_) body .topics .topic-item .count a[data-gzk-read="yes"] {
+  background: #1f2126 !important;
+  color: #5c6370 !important;
+  border-color: #2b2d34 !important;
+}
+
+/* 6. 帖子详情页（标签、底栏操作条、欢喜坨·省流、引用、回复、分页、配图柔化） */
+html:not(#_):not(#_) body .topic-detail > .ui-header .title {
+  color: var(--ag-bright) !important;
+  font-family: var(--ag-sans) !important;
+  font-weight: 600 !important;
+}
+html:not(#_):not(#_) body .topic-detail > .ui-content,
+html:not(#_):not(#_) body .reply-item .content {
+  background: var(--ag-editor) !important;
+  font-family: var(--ag-sans) !important;
+  color: var(--ag-text) !important;
+  line-height: 1.78 !important;
+}
+html:not(#_):not(#_) body .topic-detail .ui-content img,
+html:not(#_):not(#_) body .reply-item .content img {
+  filter: brightness(.85) contrast(.96);
+  border-radius: 6px;
+  transition: filter .16s ease;
+}
+html:not(#_):not(#_) body .topic-detail .ui-content img:hover,
+html:not(#_):not(#_) body .reply-item .content img:hover {
+  filter: none;
+}
+html:not(#_):not(#_) body .topic-detail .ui-content pre,
+html:not(#_):not(#_) body .reply-item .content pre {
+  background: var(--ag-bg) !important;
+  border: 1px solid var(--ag-border-strong) !important;
+  color: var(--ag-text) !important;
+}
+html:not(#_):not(#_) body .topic-detail .ui-content blockquote,
+html:not(#_):not(#_) body .reply-item .content blockquote,
+html:not(#_):not(#_) body .gzk-reply-quote,
+html:not(#_):not(#_) body .gzk-reply-context {
+  background: var(--ag-panel) !important;
+  border-color: var(--ag-border-strong) !important;
+  color: var(--ag-muted) !important;
+}
+html:not(#_):not(#_) body .gzk-reply-collapse::before {
+  background: var(--ag-elev) !important;
+  border-color: var(--ag-border-strong) !important;
+}
+html:not(#_):not(#_) body .topic-detail .gzk-topic-tags {
+  background: var(--ag-editor) !important;
+  border-color: var(--ag-border) !important;
+}
+html:not(#_):not(#_) body .topic-detail .gzk-topic-tags .tag-badge,
+html:not(#_):not(#_) body .topic-tags a {
+  background: var(--ag-elev) !important;
+  border: 1px solid var(--ag-border-strong) !important;
+  color: #8bb4e0 !important;
+  border-radius: 5px !important;
+}
+html:not(#_):not(#_) body .topic-detail > .ui-footer,
+html:not(#_):not(#_) body .gzk-topic-footer {
+  background: var(--ag-panel) !important;
+  border-top: 1px solid var(--ag-border) !important;
+}
+html:not(#_):not(#_) body .gzk-topic-primary > a,
+html:not(#_):not(#_) body .gzk-topic-primary button,
+html:not(#_):not(#_) body .gzk-topic-primary .gzk-text-action {
+  background: var(--ag-elev) !important;
+  border: 1px solid var(--ag-border-strong) !important;
+  color: var(--ag-text) !important;
+  border-radius: 6px !important;
+}
+html:not(#_):not(#_) body .gzk-ai-summary,
+html:not(#_):not(#_) body .gzk-ai-summary__bar,
+html:not(#_):not(#_) body .gzk-ai-summary__body {
+  background: var(--ag-panel) !important;
+  color: var(--ag-text) !important;
+  border-color: var(--ag-border) !important;
+}
+html:not(#_):not(#_) body .gzk-ai-summary__handle { color: #9da5b4 !important; }
+html:not(#_):not(#_) body .gzk-ai-summary__badge {
+  background: #252336 !important;
+  border: 1px solid #3c3759 !important;
+  color: #b4a7f5 !important;
+}
+html:not(#_):not(#_) body .gzk-ai-summary__hint { color: var(--ag-muted) !important; }
+html:not(#_):not(#_) body .gzk-ai-summary__avatar { filter: grayscale(65%) brightness(.85); }
+html:not(#_):not(#_) body .reply-item,
+html:not(#_):not(#_) body .topic-reply .ui-header,
+html:not(#_):not(#_) body .ui-footer,
+html:not(#_):not(#_) body .gzk-pager a,
+html:not(#_):not(#_) body .gzk-pager span,
+html:not(#_):not(#_) body .pagination > li > a,
+html:not(#_):not(#_) body .pagination > li > span {
+  background: var(--ag-editor) !important;
+  background-image: none !important;
+  border-color: var(--ag-border) !important;
+  color: var(--ag-text) !important;
+}
+html:not(#_):not(#_) body .pagination > li.active > a,
+html:not(#_):not(#_) body .pagination > li.active > span {
+  background: var(--ag-blue-btn) !important;
+  border-color: #35699e !important;
+  color: #e6edf3 !important;
+}
+html:not(#_):not(#_) body .reply-item:hover { background: var(--ag-hover) !important; }
+
+/* 7. 个人主页（昵称提亮、Builder 共创者作品卡、回复列表暗色头条） */
+html:not(#_):not(#_) body .user-page .profile > .ui-header .gzk-card-display,
+html:not(#_):not(#_) body .user-page .profile > .ui-header .gzk-card-display a,
+html:not(#_):not(#_) body .user-page .profile > .ui-header .username {
+  color: var(--ag-bright) !important;
+}
+html:not(#_):not(#_) body .user-page .profile .gzk-card-signature,
+html:not(#_):not(#_) body .user-page .profile .user-number,
+html:not(#_):not(#_) body .user-page .profile .gzk-profile-facts dt {
+  color: var(--ag-muted) !important;
+}
+html:not(#_):not(#_) body .user-page .profile .gzk-profile-facts,
+html:not(#_):not(#_) body .user-page .profile .gzk-profile-facts dd {
+  background: var(--ag-editor) !important;
+  color: var(--ag-text) !important;
+  border-color: var(--ag-border) !important;
+}
+html:not(#_):not(#_) body .user-page .profile .gzk-profile-action,
+html:not(#_):not(#_) body .user-page .profile .gzk-profile-action a {
+  background: var(--ag-elev) !important;
+  border-color: var(--ag-border-strong) !important;
+  color: var(--ag-text) !important;
+}
+html:not(#_):not(#_) body .gzk-dev-showcase {
+  --zwk-line: #2a2c32;
+  --zwk-surface: #1d1e22;
+  --zwk-soft: #22242a;
+  --zwk-soft-hover: #282b31;
+  --zwk-text: #e2e8f0;
+  --zwk-muted: #7d8590;
+  --zwk-link: #58a6ff;
+  --zwk-gold-bg: linear-gradient(135deg, #1b1c20 0%, #202227 100%);
+  --zwk-gold-border: #363942;
+  --zwk-gold-text: #58a6ff;
+  --zwk-chip-bg: rgba(88, 166, 255, .14);
+  --zwk-tag-bg: #24262b;
+  --zwk-tag-text: #9da5b4;
+  --zwk-icon-bg: #16171a;
+  background: var(--ag-editor) !important;
+  border: 1px solid var(--ag-border) !important;
+  color: var(--ag-text) !important;
+}
+html:not(#_):not(#_) body .gzk-dev-showcase__banner {
+  background: var(--ag-panel) !important;
+  border-bottom: 1px solid var(--ag-border) !important;
+}
+html:not(#_):not(#_) body .gzk-dev-showcase__title,
+html:not(#_):not(#_) body .gzk-dev-showcase__stats strong,
+html:not(#_):not(#_) body .gzk-dev-work__name {
+  color: var(--ag-bright) !important;
+}
+html:not(#_):not(#_) body .gzk-dev-showcase__chip {
+  background: rgba(88, 166, 255, .14) !important;
+  color: var(--ag-blue) !important;
+  border: 1px solid rgba(88, 166, 255, .28) !important;
+}
+html:not(#_):not(#_) body .gzk-dev-work {
+  background: var(--ag-panel) !important;
+  border-color: var(--ag-border) !important;
+}
+html:not(#_):not(#_) body .gzk-dev-work:hover {
+  background: var(--ag-hover) !important;
+}
+html:not(#_):not(#_) body .gzk-dev-work__cat {
+  background: var(--ag-elev) !important;
+  color: #9da5b4 !important;
+}
+html:not(#_):not(#_) body .gzk-dev-work__desc,
+html:not(#_):not(#_) body .gzk-dev-showcase__stats {
+  color: var(--ag-muted) !important;
+}
+html:not(#_):not(#_) body .gzk-dev-work__play {
+  background: var(--ag-elev) !important;
+  border: 1px solid var(--ag-border-strong) !important;
+  color: var(--ag-blue) !important;
+}
+html:not(#_):not(#_) body .gzk-dev-work__play:hover {
+  background: var(--ag-blue-btn) !important;
+  border-color: #35699e !important;
+  color: #e6edf3 !important;
+}
+html:not(#_):not(#_) body .replies-lists .ui-content .reply-item .title {
+  background: var(--ag-panel) !important;
+  background-image: none !important;
+  border-bottom: 1px solid var(--ag-border) !important;
+  color: var(--ag-muted) !important;
+}
+html:not(#_):not(#_) body .replies-lists .ui-content .reply-item .title a {
+  color: var(--ag-blue) !important;
+}
+html:not(#_):not(#_) body .replies-lists .ui-footer,
+html:not(#_):not(#_) body .topic-lists .ui-footer {
+  background: var(--ag-panel) !important;
+  border-top: 1px solid var(--ag-border) !important;
+}
+
+/* 8. 设置页 /setting（顶部横幅、凭据卡、徽标、主题选项卡、左侧设置菜单） */
+html:not(#_):not(#_) body .gzk-set-banner {
+  background: var(--ag-panel) !important;
+  background-image: none !important;
+  border-bottom: 1px solid var(--ag-border) !important;
+}
+html:not(#_):not(#_) body .gzk-set-name-row strong,
+html:not(#_):not(#_) body .gzk-set-cred-val {
+  color: var(--ag-bright) !important;
+}
+html:not(#_):not(#_) body .gzk-set-handle,
+html:not(#_):not(#_) body .gzk-set-sub,
+html:not(#_):not(#_) body .gzk-set-help,
+html:not(#_):not(#_) body .gzk-reply-setting-note {
+  color: var(--ag-muted) !important;
+}
+html:not(#_):not(#_) body .gzk-set-cred {
+  background: var(--ag-panel) !important;
+  border: 1px solid var(--ag-border) !important;
+}
+html:not(#_):not(#_) body .gzk-set-pill {
+  background: var(--ag-elev) !important;
+  border: 1px solid var(--ag-border-strong) !important;
+  color: #9da5b4 !important;
+}
+html:not(#_):not(#_) body .gzk-set-pill.is-ok {
+  background: #1d2827 !important;
+  border-color: #2a3e3b !important;
+  color: var(--ag-teal) !important;
+}
+html:not(#_):not(#_) body .gzk-auth-btn--soft {
+  background: var(--ag-elev) !important;
+  border: 1px solid var(--ag-border-strong) !important;
+  color: var(--ag-text) !important;
+}
+html:not(#_):not(#_) body .gzk-auth-btn--soft:hover {
+  background: var(--ag-hover) !important;
+  color: var(--ag-bright) !important;
+}
+html:not(#_):not(#_) body .gzk-auth-field label {
+  color: var(--ag-text) !important;
+}
+html:not(#_):not(#_) body .gzk-reply-option > span {
+  background: var(--ag-panel) !important;
+  border: 1px solid var(--ag-border-strong) !important;
+  color: var(--ag-text) !important;
+}
+html:not(#_):not(#_) body .gzk-reply-option > input:checked + span {
+  background: #1c2735 !important;
+  border-color: var(--ag-blue) !important;
+  box-shadow: 0 0 0 1px var(--ag-blue) !important;
+}
+html:not(#_):not(#_) body .gzk-reply-option strong { color: var(--ag-bright) !important; }
+html:not(#_):not(#_) body .gzk-reply-option small { color: var(--ag-muted) !important; }
+html:not(#_):not(#_) body .gzk-reply-option svg { filter: brightness(.86) contrast(.95); }
+html:not(#_):not(#_) body .gzk-setting-nav {
+  --sn-bg: #1d1e22;
+  --sn-line: #2a2c32;
+  --sn-text: #c9d1d9;
+  --sn-muted: #7d8590;
+  --sn-icon: #8b949e;
+  --sn-hover-bg: #282b31;
+  --sn-hover-text: #e2e8f0;
+  --sn-active-bg: #1c2735;
+  --sn-active-text: #58a6ff;
+  background: var(--ag-editor) !important;
+}
+
+/* 9. 发帖页 & 回复框 -> Antigravity 代码编辑器（真实 1-20 行号槽） */
+html:not(#_):not(#_) body .topic-create > .ui-header,
+html:not(#_):not(#_) body .reply-create > .ui-header {
+  padding: 0 14px !important;
+  min-height: 36px !important;
+  display: flex !important;
+  align-items: center !important;
+  background: var(--ag-panel) !important;
+  box-shadow: inset 0 2px 0 var(--ag-blue) !important;
+}
+html:not(#_):not(#_) body .topic-create > .ui-header .title::before,
+html:not(#_):not(#_) body .reply-create > .ui-header::before {
+  content: "● ";
+  color: var(--ag-blue);
+  font-size: 11px;
+}
+html:not(#_):not(#_) body .topic-create > .ui-header .title::after {
+  content: "  —  draft_topic.md";
+  color: var(--ag-muted);
+  font-weight: 400;
+  font-size: 11.5px;
+}
+html:not(#_):not(#_) body .topic-create #prependedInput,
+html:not(#_):not(#_) body input.form-control,
+html:not(#_):not(#_) body select.form-control,
+html:not(#_):not(#_) body textarea.form-control {
+  background: var(--ag-bg) !important;
+  border: 1px solid var(--ag-border-strong) !important;
+  border-radius: 6px !important;
+  color: var(--ag-text) !important;
+  font-family: var(--ag-mono) !important;
+  caret-color: var(--ag-blue);
+  box-shadow: none !important;
+}
+html:not(#_):not(#_) body .topic-create #prependedInput {
+  color: var(--ag-yellow) !important;
+}
+html:not(#_):not(#_) body .gzk-editor-bar {
+  background: var(--ag-panel) !important;
+  border: 1px solid var(--ag-border-strong) !important;
+  border-bottom: 0 !important;
+  border-radius: 6px 6px 0 0 !important;
+}
+html:not(#_):not(#_) body .gzk-editor-btn { color: var(--ag-muted) !important; }
+html:not(#_):not(#_) body .gzk-editor-draft-clear {
+  background: var(--ag-elev) !important;
+  border-color: var(--ag-border-strong) !important;
+  color: var(--ag-muted) !important;
+}
+html:not(#_):not(#_) body .gzk-addon-tab {
+  background: var(--ag-elev) !important;
+  border-color: var(--ag-border-strong) !important;
+  color: var(--ag-muted) !important;
+}
+html:not(#_):not(#_) body .gzk-addon-tab.is-active {
+  background: var(--ag-blue-btn) !important;
+  color: #e6edf3 !important;
+  border-color: #35699e !important;
+}
+html:not(#_):not(#_) body .gzk-editor-stage {
+  position: relative !important;
+  overflow: hidden;
+  border-radius: 0 0 6px 6px;
+}
+html:not(#_):not(#_) body .gzk-editor-stage::before {
+  content: "1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9\A 10\A 11\A 12\A 13\A 14\A 15\A 16\A 17\A 18\A 19\A 20";
+  position: absolute;
+  left: 1px; top: 1px; bottom: 1px; width: 38px;
+  padding: 12px 8px 0 0;
+  background: var(--ag-gutter);
+  border-right: 1px solid var(--ag-border);
+  color: #555c66;
+  font-family: var(--ag-mono);
+  font-size: 12.5px;
+  line-height: 23.625px;
+  text-align: right;
+  white-space: pre;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
+}
+html:not(#_):not(#_) body .gzk-editor-stage > textarea,
+html:not(#_):not(#_) body #contentArea,
+html:not(#_):not(#_) body .reply-create textarea {
+  background: var(--ag-editor) !important;
+  border: 1px solid var(--ag-border-strong) !important;
+  border-radius: 0 0 6px 6px !important;
+  padding: 12px 14px 36px 50px !important;
+  color: var(--ag-text) !important;
+  font-family: var(--ag-mono) !important;
+  font-size: 13.5px !important;
+  line-height: 23.625px !important;
+  min-height: 240px !important;
+  caret-color: var(--ag-blue) !important;
+  box-shadow: none !important;
+}
+
+/* 10. 沉稳低饱和 IDE 主按钮 & 底部页脚 */
+html:not(#_):not(#_) body .btn-primary,
+html:not(#_):not(#_) body .gzk-auth-btn--primary,
+html:not(#_):not(#_) body #checkall,
+html:not(#_):not(#_) body .gzk-desktop-post-btn,
+html:not(#_):not(#_) body .gzk-mobile-post-btn {
+  background: var(--ag-blue-btn) !important;
+  background-image: none !important;
+  border: 1px solid #35699e !important;
+  border-radius: 6px !important;
+  color: #e6edf3 !important;
+  font-family: var(--ag-mono) !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
+}
+html:not(#_):not(#_) body .btn-primary:hover,
+html:not(#_):not(#_) body .gzk-auth-btn--primary:hover,
+html:not(#_):not(#_) body #checkall:hover,
+html:not(#_):not(#_) body .gzk-desktop-post-btn:hover {
+  background: var(--ag-blue-btn-hover) !important;
+}
+html:not(#_):not(#_) body .btn-default {
+  background: var(--ag-elev) !important;
+  border: 1px solid var(--ag-border-strong) !important;
+  color: var(--ag-text) !important;
+}
+html:not(#_):not(#_) body .gzk-footer {
+  background: var(--ag-panel) !important;
+  border-top: 1px solid var(--ag-border) !important;
+  color: var(--ag-muted) !important;
+}
+html:not(#_):not(#_) body .gzk-footer a { color: var(--ag-muted) !important; }
+
+@media (max-width: 767px) {
+  html:not(#_):not(#_) body::after {
+    content: "⎇ main · Markdown · UTF-8 · Antigravity";
+  }
+  html:not(#_):not(#_) body .gzk-editor-stage::before {
+    width: 26px; padding-right: 5px; font-size: 11px;
+  }
+  html:not(#_):not(#_) body .gzk-editor-stage > textarea,
+  html:not(#_):not(#_) body #contentArea,
+  html:not(#_):not(#_) body .reply-create textarea {
+    padding: 12px 12px 34px 34px !important;
+    font-size: 13px !important;
+  }
+}
